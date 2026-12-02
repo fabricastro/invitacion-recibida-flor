@@ -263,8 +263,8 @@ header, main, footer { position: relative; z-index: 1; }
 .hero .beads--smile { margin-top: 0.2rem; }
 
 .hero__name {
-  margin: 0.6rem 0 0.1rem;
-  font: 800 clamp(1.25rem, 5.4vw, 1.6rem) / 1.2 var(--font-body);
+  margin: 0.6rem 0 0.9rem;
+  font: 800 clamp(1.45rem, 6.3vw, 1.95rem) / 1.15 var(--font-body);
   letter-spacing: -0.01em;
   color: var(--plum);
   text-align: center;
@@ -802,7 +802,7 @@ main { padding-bottom: 0; overflow-x: clip; }
   .hero__cta { grid-area: cta; align-self: start; justify-self: center; margin-top: 2rem; }
   .portrait { grid-area: photo; align-self: center; --ph: min(74svh, 38rem); margin-top: 3rem; }
   .hero__title { font-size: clamp(6rem, 8.4vw, 8rem); }
-  .hero__name { font-size: 2rem; margin-top: 1.5rem; }
+  .hero__name { font-size: 2.5rem; margin-top: 1.5rem; }
   .beads--hero { --smax: 4rem; --col: 44rem; }
   .blob--hero-a { width: 26rem; height: 26rem; top: -8rem; right: -8rem; }
   .blob--hero-b { top: 62%; left: -7rem; width: 16rem; height: 16rem; }
