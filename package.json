@@ -5,15 +5,17 @@
   "scripts": {
     "db:migrate:local": "wrangler d1 migrations apply recibida-flor --local",
     "db:migrate:remote": "wrangler d1 migrations apply recibida-flor --remote",
-    "dev": "npm run db:migrate:local && wrangler dev",
+    "dev": "npm run vendor && npm run db:migrate:local && wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.*",
-    "build:pages": "node scripts/build-pages.mjs",
-    "deploy:pages": "npm run build:pages && cd pages && wrangler pages deploy --project-name recibida-flor --branch main"
+    "build:pages": "npm run vendor && node scripts/build-pages.mjs",
+    "deploy:pages": "npm run build:pages && cd pages && wrangler pages deploy --project-name recibida-flor --branch main",
+    "vendor": "node scripts/vendor.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261119.1",
+    "exceljs": "^4.4.0",
     "typescript": "^5.9.3",
     "wrangler": "4.165.0"
   },

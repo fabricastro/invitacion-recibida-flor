@@ -196,19 +196,44 @@
     renderRsvps();
   });
 
-  $("csv").addEventListener("click", () => {
-    const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
-    const lines = [["Nombre", "Respuesta", "Personas", "Actualizado"].map(esc).join(",")];
-    for (const r of state.rsvps) {
-      lines.push([r.name, CHOICE_LABEL[r.choice] ?? r.choice, r.guests, r.updatedAt].map(esc).join(","));
+  // ExcelJS is ~1 MB, so it loads only when Flor asks for the file.
+  const loadScript = (src) =>
+    new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error(`could not load ${src}`));
+      document.head.append(s);
+    });
+  let excelReady;
+  const loadExcel = () =>
+    (excelReady ??= Promise.all([loadScript("/vendor/exceljs.min.js"), loadScript("/admin-export.js")]).catch((err) => {
+      excelReady = undefined;
+      throw err;
+    }));
+
+  const excelBtn = $("excel");
+  const excelLabel = excelBtn.textContent;
+  excelBtn.addEventListener("click", async () => {
+    excelBtn.disabled = true;
+    excelBtn.textContent = "Armando el Excel…";
+    try {
+      await loadExcel();
+      const wb = window.buildRecibidaWorkbook(window.ExcelJS, { rsvps: state.rsvps, messages: state.messages });
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "asistencia-recibida-flor.xlsx";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      excelBtn.textContent = excelLabel;
+    } catch (err) {
+      console.error(err);
+      excelBtn.textContent = "No se pudo armar. Probá de nuevo";
+    } finally {
+      excelBtn.disabled = false;
     }
-    // BOM so Excel opens accents correctly.
-    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "asistencia-recibida-flor.csv";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
   login.addEventListener("submit", async (e) => {

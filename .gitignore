@@ -8,3 +8,4 @@ pages/dist/
 pages/.wrangler/
 pages/dist/
 pages/.wrangler/
+public/vendor/
