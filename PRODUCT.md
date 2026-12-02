@@ -23,7 +23,7 @@ A single-page invitation to Florencia's graduation as Licenciada en Kinesiologí
 - Event 1, the graduation act: 10 December 2026, 19:30, Universidad Católica de Cuyo (San Juan). Entrance on Av. Ignacio de la Roza, to the left of the church. Guests may throw cotillón, not food.
 - Event 2, the party: 11 December 2026, 21:30, Alalá Campo, calle Chacabuco between 5 and 6, Pocito. Map: https://maps.google.com/?q=-31.577713,-68.601143. Guests bring their own drinks.
 - RSVP happens only on the page (name, party size, choice), stored in D1 and reviewed by Flor in the admin panel. The user dropped the WhatsApp hand-off so Flor has one place to look.
-- Song: "La Egresada" – Dj Plaga, Mc Tota & El Turko (Argentine), as a visible Spotify embed. Replaced "I Gotta Feeling" at the user's request for a more Argentine pick.
+- Song: "El Baile de las Egresadas" – Alan Gomez, as a visible Spotify embed. The user picked it to replace "I Gotta Feeling" with an Argentine song.
 
 ## Capabilities and Constraints
 
