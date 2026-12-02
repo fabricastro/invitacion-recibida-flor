@@ -1,6 +1,6 @@
 # Mi recibida — Lic. Florencia Olivares
 
-One-page graduation invitation: event details, Spotify song, WhatsApp RSVP and a public guestbook.
+One-page graduation invitation: event details, Spotify song, on-page RSVP and a public guestbook.
 
 - **Public page** `/` — hero with grad-cap animation, the two events, song, guestbook, RSVP buttons.
 - **Admin** `/admin.html` — password login to review and delete guestbook messages.

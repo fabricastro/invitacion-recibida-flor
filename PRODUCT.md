@@ -16,13 +16,13 @@ Family and friends of Florencia Olivares, mostly opening a WhatsApp-shared link 
 
 ## Product Purpose
 
-A single-page invitation to Florencia's graduation as Licenciada en Kinesiología after five years of study. Success: guests know both dates and places at a glance, confirm by WhatsApp, and fill the guestbook with messages Flor keeps.
+A single-page invitation to Florencia's graduation as Licenciada en Kinesiología after five years of study. Success: guests know both dates and places at a glance, confirm attendance on the page, and fill the guestbook with messages Flor keeps.
 
 ## Operating Context
 
 - Event 1, the graduation act: 10 December 2026, 19:30, Universidad Católica de Cuyo (San Juan). Entrance on Av. Ignacio de la Roza, to the left of the church. Guests may throw cotillón, not food.
 - Event 2, the party: 11 December 2026, 21:30, Alalá Campo, calle Chacabuco between 5 and 6, Pocito. Map: https://maps.google.com/?q=-31.577713,-68.601143. Guests bring their own drinks.
-- RSVP via WhatsApp to +54 9 264 447-4223.
+- RSVP happens only on the page (name, party size, choice), stored in D1 and reviewed by Flor in the admin panel. The user dropped the WhatsApp hand-off so Flor has one place to look.
 - Song: "I Gotta Feeling" – Black Eyed Peas, as a visible Spotify embed.
 
 ## Capabilities and Constraints

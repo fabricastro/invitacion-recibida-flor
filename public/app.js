@@ -1,13 +1,13 @@
 (() => {
   "use strict";
 
-  const WHATSAPP = "5492644474223";
-  const RSVP_TEXT = {
-    both: (who) => `¡Hola Flor! 🎓 Soy ${who.name}. Confirmo que ${who.verb} al acto y al festejo. ¡Felicitaciones!`,
-    act: (who) => `¡Hola Flor! 🎓 Soy ${who.name}. Confirmo que ${who.verb} al acto del jueves 10. ¡Felicitaciones!`,
-    party: (who) => `¡Hola Flor! 🎉 Soy ${who.name}. Confirmo que ${who.verb} al festejo del viernes 11. ¡Felicitaciones!`,
-    none: (who) => `¡Hola Flor! Soy ${who.name}. No voy a poder ir, pero te mando un abrazo enorme. ¡Felicitaciones, Lic.! 💜`,
+  const RSVP_DONE = {
+    both: (n) => (n > 1 ? `Los espero a los  en el acto y en el festejo.` : "Te espero en el acto y en el festejo."),
+    act: (n) => (n > 1 ? `Los espero a los  en el acto del jueves 10.` : "Te espero en el acto del jueves 10."),
+    party: (n) => (n > 1 ? `Los espero a los  en el festejo del viernes 11.` : "Te espero en el festejo del viernes 11."),
+    none: () => "Gracias por avisarme. ¡Te voy a extrañar!",
   };
+  const RSVP_STORAGE = "recibida-flor:rsvp";
 
 
   const root = document.documentElement;
@@ -306,7 +306,7 @@
     };
   });
 
-  /* ---------- RSVP links ---------- */
+  /* ---------- RSVP ---------- */
 
   const rsvpName = document.getElementById("r-name");
   const rsvpGuests = document.getElementById("r-guests");
@@ -318,30 +318,80 @@
     }),
   );
   rsvpName.addEventListener("input", () => setFieldError(rsvpName, ""));
+  rsvpGuests.addEventListener("input", () => setFieldError(rsvpGuests, ""));
 
-  // Each option records the answer in the guest list, then opens WhatsApp with the message ready.
-  // The record goes out with keepalive so it survives the page handing off to WhatsApp.
-  document.querySelectorAll("[data-rsvp]").forEach((link) => {
-    link.addEventListener("click", (event) => {
+  const rsvpOptions = document.getElementById("rsvp-options");
+  const rsvpDone = document.getElementById("rsvp-done");
+  const rsvpStatus = document.getElementById("rsvp-status");
+  const rsvpWho = document.querySelector(".rsvp__who");
+  const rsvpButtons = [...document.querySelectorAll("[data-rsvp]")];
+
+  function showDone(answer, isNew) {
+    const first = answer.name.split(" ")[0];
+    document.getElementById("rsvp-done-title").textContent = answer.choice === "none" ? `Uf, ${first}` : `¡Listo, ${first}!`;
+    document.getElementById("rsvp-done-text").textContent = RSVP_DONE[answer.choice](answer.guests);
+    rsvpWho.hidden = true;
+    rsvpOptions.hidden = true;
+    rsvpDone.hidden = false;
+    rsvpDone.classList.toggle("is-new", isNew);
+    if (isNew) rsvpDone.focus();
+  }
+
+  document.getElementById("rsvp-change").addEventListener("click", () => {
+    rsvpDone.hidden = true;
+    rsvpWho.hidden = false;
+    rsvpOptions.hidden = false;
+    rsvpName.focus();
+  });
+
+  // Each option records the answer in the guest list Flor sees in the admin panel.
+  rsvpButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      rsvpStatus.textContent = "";
       const name = rsvpName.value.trim().replace(/\s+/g, " ");
       if (!name) {
-        event.preventDefault();
         setFieldError(rsvpName, "Escribí tu nombre para confirmar.");
         rsvpName.focus();
         return;
       }
-      const choice = link.dataset.rsvp;
+      const choice = button.dataset.rsvp;
       const guests = choice === "none" ? 0 : guestCount();
-      const verb = guests > 1 ? `vamos ${guests}` : "voy";
-      link.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(RSVP_TEXT[choice]({ name, verb }))}`;
-      fetch("/api/rsvps", {
-        method: "POST",
-        keepalive: true,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, choice, guests }),
-      }).catch(() => {});
+      rsvpButtons.forEach((b) => (b.disabled = true));
+      try {
+        const res = await fetch("/api/rsvps", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name, choice, guests }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 422 && data.errors) {
+          setFieldError(rsvpName, data.errors.name);
+          setFieldError(rsvpGuests, data.errors.guests);
+          return;
+        }
+        if (!res.ok) throw new Error(data.message || "No pudimos guardar tu respuesta. Probá de nuevo.");
+        const answer = { name, choice, guests };
+        try {
+          localStorage.setItem(RSVP_STORAGE, JSON.stringify(answer));
+        } catch {}
+        showDone(answer, true);
+      } catch (error) {
+        rsvpStatus.textContent = error instanceof Error && error.message ? error.message : "No pudimos guardar tu respuesta.";
+      } finally {
+        rsvpButtons.forEach((b) => (b.disabled = false));
+      }
     });
   });
+
+  // A returning guest sees their answer instead of the form (this device only).
+  try {
+    const saved = JSON.parse(localStorage.getItem(RSVP_STORAGE) || "null");
+    if (saved && saved.name && RSVP_DONE[saved.choice]) {
+      rsvpName.value = saved.name;
+      if (saved.guests > 0) rsvpGuests.value = String(saved.guests);
+      showDone(saved, false);
+    }
+  } catch {}
 
   const floatCta = document.getElementById("float-cta");
   const heroCta = document.querySelector(".hero__cta");

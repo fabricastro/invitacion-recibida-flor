@@ -708,10 +708,36 @@ main { padding-bottom: 0; overflow-x: clip; }
 .rsvp__decline {
   justify-self: center;
   margin-top: 0.3rem;
-  padding: 0.5rem;
-  font-weight: 700;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  background: none;
+  font: 700 1rem/1.2 var(--font-body);
   color: var(--plum-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
+.rsvp__decline:hover { color: var(--plum); }
+.rsvp__options .pill:disabled, .rsvp__decline:disabled { opacity: 0.6; cursor: progress; }
+.rsvp__status { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; color: #a3103a; }
+
+.rsvp__done {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1.75rem;
+  background: var(--pink-light);
+  box-shadow: 0 12px 26px rgb(74 30 90 / 0.18);
+  text-align: center;
+  rotate: -1deg;
+}
+.rsvp__done:focus { outline: none; }
+.rsvp__done-title { margin: 0; font: 400 1.9rem/1.1 var(--font-display); color: var(--plum); }
+.rsvp__done-text { margin: 0 0 0.5rem; }
+.rsvp__done.is-new { animation: note-in 0.7s var(--ease-out); }
 .rsvp__flor {
   height: 15rem;
   width: auto;
