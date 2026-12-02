@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "recibida-flor",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "recibida-flor",
+      "database_id": "394a3286-ca65-4976-9aa9-226474a3326a",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // Secrets (set with `wrangler secret put`, locally in .dev.vars):
+  //   ADMIN_PASSWORD  password for /admin.html
+  //   SESSION_SECRET  random string used to sign admin sessions and hash IPs
+}

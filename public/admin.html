@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel · Mi recibida</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+  <main class="admin">
+    <header class="admin__head">
+      <img class="admin__daisy" src="/img/daisy.svg" width="56" height="56" alt="">
+      <div>
+        <h1 class="admin__title">Panel de Flor</h1>
+        <p class="admin__sub">Quién viene y qué te escribieron.</p>
+      </div>
+      <button class="pill pill--quiet admin__logout" id="logout" type="button" hidden>Salir</button>
+    </header>
+
+    <form class="admin-login" id="login" hidden>
+      <h2>Entrá con tu contraseña</h2>
+      <div class="field">
+        <label for="pw">Contraseña</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="pill pill--primary" type="submit">Entrar</button>
+      <p class="field__error" id="login-err" role="alert"></p>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="admin-tabs" role="tablist" aria-label="Secciones">
+        <button class="admin-tab" role="tab" id="tab-rsvps" aria-controls="pane-rsvps" aria-selected="true" type="button">Asistencia <span class="admin-tab__count" id="count-rsvps"></span></button>
+        <button class="admin-tab" role="tab" id="tab-messages" aria-controls="pane-messages" aria-selected="false" type="button" tabindex="-1">Mensajes <span class="admin-tab__count" id="count-messages"></span></button>
+      </div>
+
+      <div class="admin-pane" id="pane-rsvps" role="tabpanel" aria-labelledby="tab-rsvps">
+        <dl class="tally" id="tally">
+          <div class="tally__item tally__item--act"><dt>Al acto</dt><dd id="tally-act">0</dd></div>
+          <div class="tally__item tally__item--party"><dt>Al festejo</dt><dd id="tally-party">0</dd></div>
+          <div class="tally__item tally__item--none"><dt>No pueden</dt><dd id="tally-none">0</dd></div>
+        </dl>
+        <p class="tally__note">Personas en total, contando acompañantes. Si alguien confirma dos veces con el mismo nombre, queda su última respuesta.</p>
+
+        <div class="admin-tools">
+          <div class="chips" role="group" aria-label="Filtrar por respuesta">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="chip" type="button" data-filter="both" aria-pressed="false">Acto y festejo</button>
+            <button class="chip" type="button" data-filter="act" aria-pressed="false">Solo acto</button>
+            <button class="chip" type="button" data-filter="party" aria-pressed="false">Solo festejo</button>
+            <button class="chip" type="button" data-filter="none" aria-pressed="false">No van</button>
+          </div>
+          <div class="admin-tools__row">
+            <label class="sr-only" for="search">Buscar por nombre</label>
+            <input class="admin-search" id="search" type="search" placeholder="Buscar por nombre">
+            <button class="pill pill--light admin-csv" id="csv" type="button">Descargar lista (CSV)</button>
+          </div>
+        </div>
+
+        <ul class="admin-list" id="rsvp-list"></ul>
+        <p class="admin-empty" id="rsvp-empty" hidden>Todavía nadie confirmó. Las respuestas aparecen acá apenas alguien toca un botón de asistencia.</p>
+      </div>
+
+      <div class="admin-pane" id="pane-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
+        <ul class="admin-list" id="message-list"></ul>
+        <p class="admin-empty" id="message-empty" hidden>Todavía no hay mensajes en el libro.</p>
+      </div>
+    </section>
+  </main>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
